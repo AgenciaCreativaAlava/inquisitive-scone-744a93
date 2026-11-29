@@ -1,0 +1,9 @@
+CÓMO CAMBIAR TU PÁGINA
+
+1. Cambiar una foto: en la carpeta "images", reemplaza el archivo por otro con el MISMO NOMBRE.
+2. Agregar una foto o portada: ponla en "images" y agrega una línea en config.js (hay ejemplos dentro).
+3. Videos: pon el video (.mp4) y una imagen de portada (.jpg) en la carpeta "videos" y agrega una línea en config.js.
+   Mejor si cada video pesa menos de 6 MB; si pesa más, pídeme que lo comprima.
+4. Poner Yape o Plin: abre config.js y llena numero y titular (y qr si tienes la imagen).
+5. Actualizar en Netlify: entra a tu sitio, abre "Deploys" y arrastra la carpeta completa (o el zip).
+   La dirección de tu página no cambia.
