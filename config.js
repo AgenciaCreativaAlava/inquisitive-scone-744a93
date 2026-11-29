@@ -48,3 +48,4 @@ window.ALAVA_CONFIG = {
     { app: "Plin", numero: "", titular: "", qr: "" }
   ]
 };
+// Nueva publicación después de conectar GitHub
