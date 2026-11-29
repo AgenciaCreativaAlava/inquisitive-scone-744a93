@@ -37,8 +37,8 @@ window.ALAVA_CONFIG = {
 
   // Equipo (foto, nombre y cargo)
   equipo: [
-    { foto: "images/equipo-samuel.jpg", nombre: "Samuel Alava", cargo: "Diseño gráfico" },
-    { foto: "images/equipo-andrea.jpg", nombre: "Andrea Alava", cargo: "Administración" }
+    { foto: "images/equipo-samuel.jpg", nombre: "Samuel Alava", cargo: "Gerente General" },
+    { foto: "images/equipo-andrea.jpg", nombre: "Kate Asencios", cargo: "Administración" }
   ],
 
   // Pagos: llena el número y el nombre del titular. El QR es opcional (ej: "images/yape-qr.png").
