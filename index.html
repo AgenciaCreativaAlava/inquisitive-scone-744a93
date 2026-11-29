@@ -96,6 +96,56 @@ footer{padding:1.5rem 0;color:var(--gris);font-size:.95rem}
 nav{gap:1rem}
 .boton.suave{margin:.75rem 0 0}}
 @media (max-width:520px){.galeria{column-count:1}.marca span{display:none}}
+@media (max-width: 600px) {
+  .contenedor { padding: 0 1rem; }
+
+  header .contenedor {
+    flex-wrap: wrap;
+    gap: .75rem;
+  }
+
+  .marca { flex-shrink: 0; }
+  .marca img {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    object-fit: contain;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem .75rem;
+  }
+
+  nav a { font-size: .9rem; }
+  .hero { padding: 1rem 0; }
+  .carousel { width: 100%; aspect-ratio: 2032 / 774; }
+  .slide { object-fit: contain; }
+  h1 { font-size: clamp(1.8rem, 8vw, 2.6rem); line-height: 1.1; }
+
+  .grupo {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1rem 0;
+  }
+
+  .grupo h3 { font-size: 1.15rem; }
+  .grupo p, .grupo li { font-size: .95rem; }
+
+  .personas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+  }
+
+  .personas img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .video video { width: 100%; height: auto; }
+}
 </style>
 </head>
 <body>
