@@ -49,3 +49,4 @@ window.ALAVA_CONFIG = {
   ]
 };
 // Nueva publicación después de conectar GitHub
+// Reintento después de hacer público el repositorio
