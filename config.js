@@ -9,6 +9,7 @@ window.ALAVA_CONFIG = {
   portadas: [
     { src: "images/portada-1.jpg", alt: "Tu marca, con orden y estilo. Logos, flyers y diseño para arquitectura e inmobiliarias. Pucallpa, WhatsApp 994 359 578" }
    { src: "images/portada-2.jpg", alt: "Portada de Agencia Creativa Alava" },
+  { src: "images/portada-3.jpg", alt: "Productos personalizados para empresas y eventos" },
   ],
 
   // Galería de trabajos
