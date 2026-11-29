@@ -146,6 +146,66 @@ nav{gap:1rem}
 
   .video video { width: 100%; height: auto; }
 }
+.menu-lateral {
+  position: fixed;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1000;
+}
+
+.menu-lateral summary {
+  list-style: none;
+  cursor: pointer;
+  color: #fff;
+  background: #C41245;
+  padding: .8rem 1rem;
+  border-radius: 12px;
+}
+
+.menu-lateral summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu-lateral nav {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  margin-top: .5rem;
+  padding: .5rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px #0002;
+}
+
+.menu-lateral a {
+  color: #333;
+  text-decoration: none;
+  padding: .55rem .75rem;
+  border-radius: 8px;
+}
+
+.menu-lateral a:hover {
+  background: #F6F3F2;
+}
+
+@media (max-width: 700px) {
+  .menu-lateral {
+    left: auto;
+    top: auto;
+    right: 12px;
+    bottom: 16px;
+    transform: none;
+  }
+
+  .menu-lateral nav {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + .5rem);
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+}
 </style>
 </head>
 <body>
@@ -155,8 +215,19 @@ nav{gap:1rem}
 <nav><a href="#servicios">Servicios</a><a href="#videos" id="nav-videos" hidden>Videos</a><a href="#trabajos">Trabajos</a><a href="#pagos" id="nav-pagos" hidden>Pagos</a><a href="#contacto">Contacto</a></nav>
 </div>
 </header>
+<details class="menu-lateral">
+  <summary>☰ Menú</summary>
+  <nav aria-label="Menú de secciones">
+    <a href="#inicio">Inicio</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#videos">Videos</a>
+    <a href="#trabajos">Trabajos</a>
+    <a href="#personas">Equipo</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</details>
 <main>
-<section class="hero">
+<section class="hero" id="inicio">
 <div class="contenedor">
 <div class="carrusel" id="carrusel" role="region" aria-roledescription="carrusel" aria-label="Portadas"></div>
 <div class="acciones">
