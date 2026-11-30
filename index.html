@@ -32,8 +32,17 @@ nav{display:flex;gap:1.5rem;font-weight:500}
 nav a{text-decoration:none;color:var(--gris)}
 nav a:hover{color:var(--rojo)}
 .hero{padding:2rem 0 5rem}
-.carrusel{position:relative;aspect-ratio:2032/774;overflow:hidden;border-radius:28px;box-shadow:0 18px 40px rgba(142,11,48,.18);background:#FBF4F4}
-.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
+    .carrusel {
+    position: relative;
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    aspect-ratio: 2032 / 774;
+    overflow: hidden;
+    border-radius: 0;
+    box-shadow: 0 18px 40px rgba(142,11,48,.18);
+    background: #FBF4F4;
+}
 .slide.activa{opacity:1}
 .flecha{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:var(--rojo);font-size:1.5rem;line-height:1;cursor:pointer}
 .flecha.prev{left:.75rem}.flecha.next{right:.75rem}
