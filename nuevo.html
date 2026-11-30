@@ -225,7 +225,7 @@ dialog button{background:var(--btn);color:#fff;border:0;border-radius:30px;paddi
      target="_blank"
      rel="noopener"
      aria-label="WhatsApp">
-    <img src="https://cdn.simpleicons.org/whatsapp/FFFFFF" alt="WhatsApp">
+    <img src="images/whatsapp-flotante.png" alt="WhatsApp">
   </a>
 </div>
 
@@ -317,6 +317,9 @@ if(V.length){V.forEach(function(v){vd.insertAdjacentHTML('beforeend','<figure><v
 var T=[['Samuel Alava','Diseño gráfico','equipo-samuel.jpg'],['Kate Asencios','Administración','equipo-andrea.jpg']],tm2=document.getElementById('team');
 T.forEach(function(p){tm2.insertAdjacentHTML('beforeend','<figure><img src="images/'+p[2]+'" alt="'+p[0]+'"><b>'+p[0]+'</b><span>'+p[1]+'</span></figure>')});
 var d=document.getElementById("dlg");
+  document.getElementById("yp").onclick=function(){
+  d.showModal();
+};
 
 document.getElementById("yp2").onclick=function(){
   d.showModal();
