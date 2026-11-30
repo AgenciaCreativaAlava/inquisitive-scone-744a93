@@ -219,7 +219,8 @@ footer{padding:1.5rem 0;color:var(--gris);font-size:.95rem}
 
 @media (max-width: 520px) {
     .galeria {
-        column-count: 1;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
     }
 
     .marca span {
