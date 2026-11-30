@@ -203,11 +203,11 @@ var sl=document.getElementById('slides'),dt=document.getElementById('dots'),hr=d
 P.forEach(function(s,k){var d=document.createElement('div'),H=k?'h2':'h1';d.className='sl'+(s.img?' img':'');if(s.img){d.style.setProperty('--d','url('+s.img+')');d.style.setProperty('--m','url('+(s.m||s.img)+')')}
 d.innerHTML='<div><p>'+s.p+'</p><'+H+'>'+s.t+'</'+H+'><a class="pill dark" href="'+(s.l||'#servicios')+'"'+(s.c?' data-c="'+s.c+'"':'')+'>'+s.b+'</a></div>';sl.appendChild(d);
 var b=document.createElement('button');b.setAttribute('aria-label','Portada '+(k+1));b.onclick=function(){go(k);au()};dt.appendChild(b)});
-function go(n){ix=(n+P.length)%P.length;[].forEach.call(sl.children,function(e,k){e.classList.toggle('on',k==ix);e.setAttribute('aria-hidden',k!=ix)});[].forEach.call(dt.children,function(e,k){e.classList.toggle('on',k==ix)})}
+function go(n){ix=(n+P.length)%P.length;if(typeof RD!='undefined'&&RD)ar();[].forEach.call(sl.children,function(e,k){e.classList.toggle('on',k==ix);e.setAttribute('aria-hidden',k!=ix)});[].forEach.call(dt.children,function(e,k){e.classList.toggle('on',k==ix)})}
 function au(){clearInterval(tm);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)tm=setInterval(function(){go(ix+1)},5000)}
 document.querySelector('.ar.l').onclick=function(){go(ix-1);au()};
 document.querySelector('.ar.r').onclick=function(){go(ix+1);au()};
-hr.onmouseenter=function(){clearInterval(tm)};hr.onmouseleave=au;
+
 hr.ontouchstart=function(e){x0=e.touches[0].clientX};
 hr.ontouchend=function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50){go(ix+(dx<0?1:-1));au()}x0=null};
 sl.onclick=function(e){var c=e.target.dataset&&e.target.dataset.c;if(c){q.value='';set(c)}};
@@ -215,8 +215,10 @@ go(0);au();
 var G=['activacion-completa.jpg','activaciones.jpg','modulos.jpg','paneles.jpg','panetones.jpg','parante.jpg','roll-screen-evento.jpg','roll-screen.jpg','sublimado-polos.jpg','apoyo-arquitectura.jpg','arquitectura-1.png','arquitectura-2.png','arquitectura-3.png','arquitectura-4.png'],gl=document.getElementById('gal'),lb=document.getElementById('lb');
 G.forEach(function(f){var im=new Image();im.src='images/'+f;im.alt='Trabajo de Agencia Creativa Alava';im.loading='lazy';im.onerror=function(){im.remove()};im.onclick=function(){document.getElementById('lbi').src=im.src;lb.showModal()};gl.appendChild(im)});
 lb.onclick=function(){lb.close()};
-function fit(){var u=matchMedia('(max-width:700px)').matches?(P[0].m||P[0].img):P[0].img;if(!u)return;var im=new Image();im.onload=function(){hr.style.minHeight='0';hr.style.aspectRatio=im.naturalWidth+'/'+im.naturalHeight};im.src=u}
-fit();matchMedia('(max-width:700px)').addEventListener('change',fit);
+var RD=[],RM=[];
+function ar(){var r=(matchMedia('(max-width:700px)').matches?RM:RD)[ix]||RD[ix];if(r){hr.style.minHeight='0';hr.style.aspectRatio=r}}
+P.forEach(function(s,k){if(!s.img)return;[['img',RD],['m',RM]].forEach(function(a){var im=new Image();im.onload=function(){a[1][k]=im.naturalWidth+'/'+im.naturalHeight;ar()};im.src=s[a[0]]||s.img})});
+matchMedia('(max-width:700px)').addEventListener('change',ar);
 /* VIDEOS: agrega ['Título','videos/archivo.mp4'] */
 var V=[['Apoyo en arquitectura 1','videos/arquitectura%20video-1.mp4'],['Apoyo en arquitectura 2','videos/arquitectura%20video-3.mp4'],['Bolsas de panetón','videos/bolsas.mp4','videos/bolsas.jpg'],['Gordis Chefs','videos/gordis-chefs.mp4','videos/gordis-chefs.jpg'],['Negror','videos/negror.mp4','videos/negror.jpg'],['Ropa deportiva sublimada','videos/ropa-deportiva.mp4','videos/ropa-deportiva.jpg'],['Conoce a nuestro zorro','videos/zorro-presenta.mp4','videos/zorro-presenta.jpg']],vd=document.getElementById('vid');
 if(V.length){V.forEach(function(v){vd.insertAdjacentHTML('beforeend','<figure><video controls preload="none"'+(v[2]?' poster="'+v[2]+'"':'')+' src="'+v[1]+'"></video><figcaption>'+v[0]+'</figcaption></figure>')})}else{vd.innerHTML='<a class="pill dark" style="color:#fff;display:inline-block" href="https://www.tiktok.com/@agenciacreativaalava">Ver nuestros videos en TikTok</a>'}
