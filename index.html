@@ -236,22 +236,31 @@ header nav a:hover {
 <div class="contenedor">
 <h2>Cuéntanos qué necesitas</h2>
 <p>Escríbenos por WhatsApp y te respondemos con una propuesta. Atendemos en Pucallpa.</p>
-<a class="boton" href="https://wa.me/51994359578?text=Hola%2C%20quiero%20una%20cotizaci%C3%B3n" target="_blank" rel="noopener">WhatsApp 994 359 578</a>
-<a class="boton suave" href="https://instagram.com/sam_alava_oficial" target="_blank" rel="noopener">Instagram @sam_alava_oficial</a>
-  
-<a class="boton suave"
-   href="https://www.tiktok.com/@agenciacreativaalava"
-   target="_blank"
-   rel="noopener noreferrer">
-   TikTok @agenciacreativaalava
-</a>
 
-<a class="boton suave"
-   href="https://web.facebook.com/profile.php?id=61596953763336"
-   target="_blank"
-   rel="noopener noreferrer">
-   Facebook - Agencia Creativa Alava
-</a>
+<div class="redes-sociales">
+
+  <a href="https://instagram.com/sam_alava_oficial"
+     target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+    <img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram">
+  </a>
+
+  <a href="https://web.facebook.com/profile.php?id=61596953763336"
+     target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+    <img src="https://cdn.simpleicons.org/facebook/1877F2" alt="Facebook">
+  </a>
+
+  <a href="https://www.tiktok.com/@agenciacreativaalava"
+     target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+    <img src="https://cdn.simpleicons.org/tiktok/111111" alt="TikTok">
+  </a>
+
+  <a href="https://wa.me/51994359578"
+     target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+    <img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp">
+  </a>
+
+</div>
+
 
 </div>
 </section>
@@ -755,6 +764,57 @@ if(eq.length){document.getElementById("equipo").hidden=false;var ps=document.get
 
     .yape-floating {
         gap: 12px;
+    }
+}
+
+/* REDES SOCIALES ALAVA */
+
+.redes-sociales {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 18px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+}
+
+.redes-sociales a {
+    width: 58px;
+    height: 58px;
+    background: #FFFFFF;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,.15);
+}
+
+.redes-sociales a:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.25);
+}
+
+.redes-sociales img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+@media (max-width: 600px) {
+    .redes-sociales {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .redes-sociales a {
+        width: 52px;
+        height: 52px;
+    }
+
+    .redes-sociales img {
+        width: 27px;
+        height: 27px;
     }
 }
 
