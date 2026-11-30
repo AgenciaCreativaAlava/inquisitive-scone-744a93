@@ -6,11 +6,25 @@ window.ALAVA_CONFIG = {
 
   // Portadas del carrusel (tamaño ideal: 2000 x 760 px). Con 2 o más, el carrusel se mueve solo.
   segundosPorPortada: 5,
+  
   portadas: [
-    { src: "images/portada-1.jpg", alt: "Tu marca, con orden y estilo. Logos, flyers y diseño para arquitectura e inmobiliarias. Pucallpa, WhatsApp 994 359 578" },
-   { src: "images/portada-2.jpg", alt: "Portada de Agencia Creativa Alava" },
-  { src: "images/portada-3.jpg", alt: "Productos personalizados para empresas y eventos" },
+    {
+      src: "images/portada-1.jpg",
+      mobileSrc: "images/portada1-mobile.png",
+      alt: "Tu marca, con orden y estilo. Logos, flyers y diseño para arquitectura e inmobiliarias. Pucallpa, WhatsApp 994 359 578"
+    },
+    {
+      src: "images/portada-2.jpg",
+      mobileSrc: "images/portada2-mobile.png",
+      alt: "Portada de Agencia Creativa Alava"
+    },
+    {
+      src: "images/portada-3.jpg",
+      mobileSrc: "images/portada3-mobile.png",
+      alt: "Productos personalizados para empresas y eventos"
+    }
   ],
+
 
   // Galería de trabajos
   galeria: [
