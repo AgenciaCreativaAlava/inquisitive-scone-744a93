@@ -160,6 +160,8 @@ h2{font-family:var(--titulo);font-weight:800;font-size:clamp(1.9rem,4vw,2.8rem);
 .grupo ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
 .grupo li{background:var(--blanco);padding:.5rem 1rem;border-radius:999px;font-weight:500}
     .nota{margin-top:1rem;font-weight:600;color:var(--rojo-hondo)}
+   flex: 1;
+align-content: flex-start;
     #arquitectura ul {
   background: #C8104B;
   color: #FFFFFF;
@@ -168,6 +170,10 @@ h2{font-family:var(--titulo);font-weight:800;font-size:clamp(1.9rem,4vw,2.8rem);
   display: flex;
   flex-wrap: wrap;
   gap: 8px 18px;
+        #arquitectura > div:first-child {
+  display: flex;
+  flex-direction: column;
+}
   list-style: none;
 }
 
