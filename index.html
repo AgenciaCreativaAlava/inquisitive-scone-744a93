@@ -297,11 +297,19 @@ if(eq.length){document.getElementById("equipo").hidden=false;var ps=document.get
       &times;
     </button>
 
-    <div class="yape-header">
-      <div class="yape-logo">Y</div>
-      <h2>¡Paga con Yape!</h2>
-      <p>AGENCIA CREATIVA ALAVA</p>
-    </div>
+    
+<div class="yape-header">
+
+    <img src="logo.png"
+         alt="Logo Agencia Creativa ALAVA"
+         class="yape-alava-logo">
+
+    <h2>¡Paga con Yape!</h2>
+
+    <p>AGENCIA CREATIVA ALAVA</p>
+
+</div>
+
 
     <div class="yape-content">
       <p>Escanea el código QR desde tu aplicación Yape.</p>
@@ -539,6 +547,38 @@ if(eq.length){document.getElementById("equipo").hidden=false;var ps=document.get
         width: 70px;
         height: 70px;
     }
+}
+
+/* ENCABEZADO YAPE ALAVA */
+.yape-header {
+    background: linear-gradient(135deg, #8E24C8, #5711A7);
+    padding: 25px 20px;
+    text-align: center;
+    color: white;
+}
+
+.yape-alava-logo {
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: white;
+    padding: 4px;
+    margin: 0 auto 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.2);
+}
+
+.yape-header h2 {
+    font-size: 23px;
+    margin: 8px 0;
+    font-weight: 800;
+}
+
+.yape-header p {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin: 0;
 }
 
 </style>
