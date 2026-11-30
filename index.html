@@ -321,12 +321,30 @@ if(eq.length){document.getElementById("equipo").hidden=false;var ps=document.get
         class="yape-qr"
       />
 
+<button class="yape-ampliar" onclick="ampliarQR()">
+    AMPLIAR CÓDIGO QR
+</button>
+
       <p class="yape-instruction">
         Escanea y realiza tu pago de forma rápida y segura.
       </p>
 
       <span class="yape-brand">ALAVA • CREATIVIDAD Y PUBLICIDAD</span>
     </div>
+
+<!-- VENTANA QR AMPLIADO -->
+<div class="yape-qr-grande" id="yapeQRGrande"
+     onclick="cerrarQR(event)">
+
+    <button class="yape-qr-cerrar"
+            onclick="cerrarQR(event)">
+        &times;
+    </button>
+
+    <img src="images/yape-qr.png"
+         alt="Código QR de pago ALAVA">
+
+</div>
 
   </div>
 </div>
@@ -581,6 +599,65 @@ if(eq.length){document.getElementById("equipo").hidden=false;var ps=document.get
     margin: 0;
 }
 
+/* BOTON AMPLIAR QR ALAVA */
+.yape-ampliar {
+    display: block;
+    margin: 18px auto;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #8429D4, #5711A7);
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(87,17,167,.25);
+    transition: .3s ease;
+}
+
+.yape-ampliar:hover {
+    transform: scale(1.05);
+}
+
+/* PANTALLA QR AMPLIADO ALAVA */
+
+.yape-qr-grande {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    background: rgba(15, 5, 25, .94);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.yape-qr-grande.active {
+    display: flex;
+}
+
+.yape-qr-grande img {
+    width: 100%;
+    max-width: 420px;
+    max-height: 80vh;
+    object-fit: contain;
+    background: white;
+    border-radius: 15px;
+    padding: 8px;
+}
+
+.yape-qr-cerrar {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    color: white;
+    background: transparent;
+    border: none;
+    font-size: 40px;
+    cursor: pointer;
+}
+
 </style>
 
 <script>
@@ -605,6 +682,24 @@ document.addEventListener('keydown', function(event) {
     cerrarYape();
   }
 });
+  
+/* AMPLIAR QR - ALAVA */
+
+function ampliarQR() {
+    document.getElementById('yapeQRGrande')
+        .classList.add('active');
+}
+
+function cerrarQR(event) {
+    if (
+        event.target.id === 'yapeQRGrande' ||
+        event.target.classList.contains('yape-qr-cerrar')
+    ) {
+        document.getElementById('yapeQRGrande')
+            .classList.remove('active');
+    }
+}
+
 </script>
 
 </body>
