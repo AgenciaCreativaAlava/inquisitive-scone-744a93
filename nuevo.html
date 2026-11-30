@@ -56,7 +56,7 @@ background:radial-gradient(circle at 18% 85%,rgba(255,255,255,.18) 0 90px,transp
 .hero{min-height:400px}
 .sl{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:40px 70px;background-size:cover;background-position:center;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}
 .sl.on{opacity:1;visibility:visible;z-index:1}
-.sl.img{background-image:var(--d)}
+.sl.img{background-image:var(--d);background-size:contain;background-repeat:no-repeat;background-position:center}
 .sl.img>div{display:none}
 @media (max-width:700px){.sl.img{background-image:var(--m)}}
 .sl>div{position:relative;z-index:2;max-width:760px}
@@ -212,12 +212,14 @@ hr.ontouchstart=function(e){x0=e.touches[0].clientX};
 hr.ontouchend=function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50){go(ix+(dx<0?1:-1));au()}x0=null};
 sl.onclick=function(e){var c=e.target.dataset&&e.target.dataset.c;if(c){q.value='';set(c)}};
 go(0);au();
-var G=['activacion-completa.jpg','activaciones.jpg','modulos.jpg','paneles.jpg','panetones.jpg','parante.jpg','roll-screen-evento.jpg','apoyo-arquitectura.jpg','arquitectura-1.png','arquitectura-2.png','arquitectura-3.png','arquitectura-4.png'],gl=document.getElementById('gal'),lb=document.getElementById('lb');
+var G=['activacion-completa.jpg','activaciones.jpg','modulos.jpg','paneles.jpg','panetones.jpg','parante.jpg','roll-screen-evento.jpg','roll-screen.jpg','sublimado-polos.jpg','apoyo-arquitectura.jpg','arquitectura-1.png','arquitectura-2.png','arquitectura-3.png','arquitectura-4.png'],gl=document.getElementById('gal'),lb=document.getElementById('lb');
 G.forEach(function(f){var im=new Image();im.src='images/'+f;im.alt='Trabajo de Agencia Creativa Alava';im.loading='lazy';im.onerror=function(){im.remove()};im.onclick=function(){document.getElementById('lbi').src=im.src;lb.showModal()};gl.appendChild(im)});
 lb.onclick=function(){lb.close()};
+function fit(){var u=matchMedia('(max-width:700px)').matches?(P[0].m||P[0].img):P[0].img;if(!u)return;var im=new Image();im.onload=function(){hr.style.minHeight='0';hr.style.aspectRatio=im.naturalWidth+'/'+im.naturalHeight};im.src=u}
+fit();matchMedia('(max-width:700px)').addEventListener('change',fit);
 /* VIDEOS: agrega ['Título','videos/archivo.mp4'] */
-var V=[],vd=document.getElementById('vid');
-if(V.length){V.forEach(function(v){vd.insertAdjacentHTML('beforeend','<figure><video controls preload="metadata" src="'+v[1]+'"></video><figcaption>'+v[0]+'</figcaption></figure>')})}else{vd.innerHTML='<a class="pill dark" style="color:#fff;display:inline-block" href="https://www.tiktok.com/@agenciacreativaalava">Ver nuestros videos en TikTok</a>'}
+var V=[['Apoyo en arquitectura 1','videos/arquitectura%20video-1.mp4'],['Apoyo en arquitectura 2','videos/arquitectura%20video-3.mp4'],['Bolsas de panetón','videos/bolsas.mp4','videos/bolsas.jpg'],['Gordis Chefs','videos/gordis-chefs.mp4','videos/gordis-chefs.jpg'],['Negror','videos/negror.mp4','videos/negror.jpg'],['Ropa deportiva sublimada','videos/ropa-deportiva.mp4','videos/ropa-deportiva.jpg'],['Conoce a nuestro zorro','videos/zorro-presenta.mp4','videos/zorro-presenta.jpg']],vd=document.getElementById('vid');
+if(V.length){V.forEach(function(v){vd.insertAdjacentHTML('beforeend','<figure><video controls preload="none"'+(v[2]?' poster="'+v[2]+'"':'')+' src="'+v[1]+'"></video><figcaption>'+v[0]+'</figcaption></figure>')})}else{vd.innerHTML='<a class="pill dark" style="color:#fff;display:inline-block" href="https://www.tiktok.com/@agenciacreativaalava">Ver nuestros videos en TikTok</a>'}
 var T=[['Samuel Alava','Diseño gráfico','equipo-samuel.jpg'],['Kate Asencios','Administración','equipo-andrea.jpg']],tm2=document.getElementById('team');
 T.forEach(function(p){tm2.insertAdjacentHTML('beforeend','<figure><img src="images/'+p[2]+'" alt="'+p[0]+'"><b>'+p[0]+'</b><span>'+p[1]+'</span></figure>')});
 document.getElementById('yp2').onclick=function(){d.showModal()};
