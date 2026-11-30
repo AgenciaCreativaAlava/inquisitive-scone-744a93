@@ -30,7 +30,7 @@ a{color:inherit;text-decoration:none}
 .pill:hover{transform:translateY(-3px);box-shadow:0 8px 14px rgba(0,0,0,.28)}
 .card:hover{transform:translateY(-5px);box-shadow:0 10px 22px rgba(0,0,0,.18)}
 .gal img:hover{transform:scale(1.04)}
-.card .img{transition:font-size .25s ease}.card:hover .img{font-size:56px}.card:hover h3{color:var(--top)}
+.card .img{transition:font-size .25s ease;position:relative;overflow:hidden;height:170px}.card .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}.card:hover .img img{transform:scale(1.08)}.card:hover .img{font-size:56px}.card:hover h3{color:var(--top)}
 .vid figure,.team figure,.side button,.mega button,.cta{transition:transform .22s ease,box-shadow .22s ease,color .2s}
 .vid figure:hover{transform:translateY(-5px)}.vid figure:hover video{box-shadow:0 10px 22px rgba(0,0,0,.28)}
 .team figure:hover{transform:translateY(-5px) scale(1.05)}
@@ -44,6 +44,11 @@ a{color:inherit;text-decoration:none}
 .search button:hover{filter:brightness(1.25)}
 .yp #qb:hover{box-shadow:0 10px 18px rgba(91,31,166,.45)}
 .yp .x:hover{transform:scale(1.25)}
+.fl{flex-direction:column-reverse}
+.fl a,.fl button{width:62px;height:62px;border-radius:16px;font-size:0}
+.fl a{background:url(images/whatsapp-flotante.png) center/cover no-repeat,#25b34b}
+.fl button{background:url(images/yape-flotante.jpg) center/cover no-repeat,#6b2a9e}
+.fl a svg{display:none}
 @media (prefers-reduced-motion:reduce){.bar a,.bar .cat,.card a,.dots button,.ar,.search button,.yp #qb,.yp .x{transition:none}.bar a:hover,.bar .cat:hover,.card a:hover,.yp #qb:hover,.dots button:hover,.yp .x:hover{transform:none}.ar:hover{transform:translateY(-50%)}}
 @media (prefers-reduced-motion:reduce){.vid figure,.team figure,.side button,.mega button,.cta,.card .img{transition:none}.vid figure:hover,.team figure:hover,.side button:hover,.mega button:hover,.cta:hover{transform:none}}
 @media (prefers-reduced-motion:reduce){.social a,.fl a,.fl button,.pill,.card,.gal img{transition:none}.social a:hover,.fl a:hover,.fl button:hover,.pill:hover,.card:hover,.gal img:hover{transform:none}}
@@ -213,11 +218,12 @@ var S=[
 ["Maquetas y apoyo académico","Atención a estudiantes del 1.º al 10.º ciclo.","arquitectura","&#127959;"],
 ["Diseño de interiores","Propuestas de ambientes con modelado 3D y renders.","interiores","&#128715;"],
 ["Remodelaciones","Planos y propuesta para remodelar tu local o vivienda.","interiores","&#128296;"]];
+var IM={"Diseño gráfico":"portada-1.jpg","Logotipos e identidad":"portada-2.jpg","Volantes y papelería":"experiencia-alava.jpg","Banners y gigantografías":"parante.jpg","Sublimado de polos":"sublimado-polos.jpg","Merchandising":"panetones.jpg","Roll screen":"roll-screen.jpg","Módulos publicitarios":"modulos.jpg","Desglose de planos":"arquitectura-1.png","SketchUp y modelado 3D":"arquitectura-2.png","Vectorización de planos":"arquitectura-3.png","Maquetas y apoyo académico":"apoyo-arquitectura.jpg","Diseño de interiores":"arquitectura-4.png","Remodelaciones":"arquitectura-2.png"};
 var N={todos:["Todos los servicios","Diseño, impresión y apoyo técnico para negocios, constructoras, inmobiliarias y estudiantes de arquitectura. Delivery gratis en Pucallpa."],publicidad:["Publicidad","Diseño, impresión y soluciones publicitarias para tu negocio."],arquitectura:["Arquitectura","Apoyo técnico y académico para estudiantes y proyectos de arquitectura."],sublimado:["Sublimado","Polos, ropa deportiva y productos personalizados."],modulos:["Módulos y Roll screen","Soluciones para eventos, ferias y activaciones de marca."],interiores:["Interiores y remodelaciones","Diseño de ambientes y propuestas de remodelación para viviendas y locales."]};
 var g=document.getElementById("grid"),q=document.getElementById("q"),cur="todos";
 function draw(){var t=q.value.trim().toLowerCase(),n=0;g.innerHTML="";
 S.forEach(function(s){if((cur=="todos"||s[2]==cur)&&(!t||(s[0]+" "+s[1]).toLowerCase().indexOf(t)>-1)){n++;
-g.insertAdjacentHTML("beforeend",'<article class="card '+(s[2]=="arquitectura"?"arq":"")+'"><div class="img">'+s[3]+'</div><div class="b"><h3>'+s[0]+'</h3><p>'+s[1]+'</p><a href="https://wa.me/51994359578?text='+encodeURIComponent("Hola, quiero cotizar: "+s[0])+'">Cotizar</a></div></article>')}});
+g.insertAdjacentHTML("beforeend",'<article class="card '+(s[2]=="arquitectura"?"arq":"")+'"><div class="img">'+s[3]+(IM[s[0]]?'<img src="images/'+IM[s[0]]+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div><div class="b"><h3>'+s[0]+'</h3><p>'+s[1]+'</p><a href="https://wa.me/51994359578?text='+encodeURIComponent("Hola, quiero cotizar: "+s[0])+'">Cotizar</a></div></article>')}});
 document.getElementById("none").style.display=n?"none":"block"}
 function set(f){cur=f;document.getElementById("titulo").textContent=N[f][0];document.getElementById("desc").textContent=N[f][1];
 document.querySelectorAll(".side button").forEach(function(b){b.classList.toggle("on",b.dataset.f==f)});draw()}
