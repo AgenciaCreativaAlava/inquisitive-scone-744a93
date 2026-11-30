@@ -104,13 +104,20 @@ nav{gap:1rem}
     gap: .75rem;
   }
 
-  .marca { flex-shrink: 0; }
-  .marca img {
-    width: 42px;
-    height: 42px;
-    flex-shrink: 0;
-    object-fit: contain;
-  }
+  .marca {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.marca img {
+  height: 44px;
+  width: auto;
+  max-width: 190px;
+  flex-shrink: 0;
+  object-fit: contain;
+  border-radius: 0;
+}
 
   nav {
     flex-wrap: wrap;
@@ -206,7 +213,7 @@ header nav a:hover {
 <body>
 <header>
 <div class="contenedor">
-<a class="marca" href="#"><img src="logo.png" alt="Logo de Agencia Creativa Alava"><span>Agencia Creativa Alava</span></a>
+<a class="marca" href="#"><img src="logo-alava-blanco.png" alt="Agencia Creativa Alava"></a>
 <nav><a href="#servicios">Servicios</a><a href="#videos" id="nav-videos" hidden>Videos</a><a href="#trabajos">Trabajos</a><a href="#pagos" id="nav-pagos" hidden>Pagos</a><a href="#contacto">Contacto</a></nav>
 </div>
 </header>
