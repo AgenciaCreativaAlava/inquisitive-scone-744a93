@@ -259,10 +259,29 @@ go(0);au();
 var G=['activacion-completa.jpg','activaciones.jpg','modulos.jpg','paneles.jpg','panetones.jpg','parante.jpg','roll-screen-evento.jpg','roll-screen.jpg','sublimado-polos.jpg','apoyo-arquitectura.jpg','arquitectura-1.png','arquitectura-2.png','arquitectura-3.png','arquitectura-4.png'],gl=document.getElementById('gal'),lb=document.getElementById('lb');
 G.forEach(function(f){var im=new Image();im.src='images/'+f;im.alt='Trabajo de Agencia Creativa Alava';im.loading='lazy';im.onerror=function(){im.remove()};im.onclick=function(){document.getElementById('lbi').src=im.src;lb.showModal()};gl.appendChild(im)});
 lb.onclick=function(){lb.close()};
+
 var RD=[],RM=[];
-function ar(){var r=(matchMedia('(max-width:700px)').matches?RM:RD)[ix]||RD[ix];if(r){hr.style.minHeight='0';hr.style.aspectRatio=r}}
-P.forEach(function(s,k){if(!s.img)return;[['img',RD],['m',RM]].forEach(function(a){var im=new Image();im.onload=function(){a[1][k]=im.naturalWidth+'/'+im.naturalHeight;ar()};im.src=s[a[0]]||s.img})});
+function ar(){
+  var r=(matchMedia('(max-width:700px)').matches?RM:RD)[ix]||RD[ix];
+  if(r){
+    hr.style.minHeight='0';
+    hr.style.aspectRatio=r;
+  }
+}
+P.forEach(function(s,k){
+  if(!s.img)return;
+  [['img',RD],['m',RM]].forEach(function(a){
+    var im=new Image();
+    im.onload=function(){
+      a[1][k]=im.naturalWidth+'/'+im.naturalHeight;
+      if(a[1][1]) a[1][0]=a[1][1];
+      ar();
+    };
+    im.src=s[a[0]]||s.img;
+  });
+});
 matchMedia('(max-width:700px)').addEventListener('change',ar);
+
 /* VIDEOS: agrega ['Título','videos/archivo.mp4'] */
 var V=[['Apoyo en arquitectura 1','videos/arquitectura%20video-1.mp4'],['Apoyo en arquitectura 2','videos/arquitectura%20video-3.mp4'],['Bolsas de panetón','videos/bolsas.mp4','videos/bolsas.jpg'],['Gordis Chefs','videos/gordis-chefs.mp4','videos/gordis-chefs.jpg'],['Negror','videos/negror.mp4','videos/negror.jpg'],['Ropa deportiva sublimada','videos/ropa-deportiva.mp4','videos/ropa-deportiva.jpg'],['Conoce a nuestro zorro','videos/zorro-presenta.mp4','videos/zorro-presenta.jpg']],vd=document.getElementById('vid');
 if(V.length){V.forEach(function(v){vd.insertAdjacentHTML('beforeend','<figure><video controls preload="none"'+(v[2]?' poster="'+v[2]+'"':'')+' src="'+v[1]+'"></video><figcaption>'+v[0]+'</figcaption></figure>')})}else{vd.innerHTML='<a class="pill dark" style="color:#fff;display:inline-block" href="https://www.tiktok.com/@agenciacreativaalava">Ver nuestros videos en TikTok</a>'}
