@@ -328,7 +328,7 @@ var T=[['Samuel Alava','Diseño gráfico','equipo-samuel.jpg'],['Kate Asencios',
 T.forEach(function(p){tm2.insertAdjacentHTML('beforeend','<figure><img src="images/'+p[2]+'" alt="'+p[0]+'"><b>'+p[0]+'</b><span>'+p[1]+'</span></figure>')});
 document.getElementById('yp2').onclick=function(){d.showModal()};
 var d=document.getElementById("dlg");document.getElementById("yp").onclick=function(){d.showModal()};document.getElementById("cl").onclick=function(){d.close()};document.getElementById("qb").onclick=function(){var b=d.classList.toggle("big");this.textContent=b?"REDUCIR CÓDIGO QR":"AMPLIAR CÓDIGO QR"};
-draw();
+set("todos");
 </script>
 </body>
 </html>
