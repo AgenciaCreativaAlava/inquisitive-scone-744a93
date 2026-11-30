@@ -216,30 +216,6 @@ dialog button{background:var(--btn);color:#fff;border:0;border-radius:30px;paddi
 <section class="sec" id="contacto"><h2>Contacto</h2><p>Atendemos en Pucallpa. Delivery gratis.</p><div class="ct"><a class="pill dark" href="tel:+51994359578">Llamar</a><a class="pill dark" href="mailto:alavaagenciacreativa@gmail.com">Correo</a><a class="pill dark" href="https://wa.me/51994359578">WhatsApp</a><button class="pill dark" id="yp2">Pagar con Yape</button></div></section>
 <dialog id="lb" style="padding:0;background:none;max-width:92vw"><img id="lbi" alt="" style="max-width:90vw;max-height:85vh;border-radius:10px;display:block"></dialog>
 <footer>© 2026 Agencia Creativa Alava · Pucallpa, Ucayali, Perú</footer>
-
-.fl {
-  flex-direction: column-reverse;
-}
-
-.fl a, .fl button {
-  width: 62px;
-  height: 62px;
-  border-radius: 16px;
-  padding: 0;
-  overflow: hidden;
-  border: none;
-  background: white;
-  display: grid;
-  place-items: center;
-}
-
-.fl img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
 <dialog id="dlg" class="yp"><button id="cl" class="x" aria-label="Cerrar">&times;</button><div class="yh"><img src="logo.png" alt="Logo Alava"><h3>¡Paga con Yape!</h3><span>AGENCIA CREATIVA ALAVA</span></div><div class="yb"><p>Escanea el código QR desde tu aplicación Yape.</p><img id="qr" src="images/yape-qr.png" alt="Código QR de Yape"><button id="qb">AMPLIAR CÓDIGO QR</button><p class="sm">Escanea y realiza tu pago de forma rápida y segura.</p><b>ALAVA • CREATIVIDAD Y PUBLICIDAD</b></div></dialog>
 <script>
 var S=[
@@ -326,8 +302,20 @@ var V=[['Apoyo en arquitectura 1','videos/arquitectura%20video-1.mp4'],['Apoyo e
 if(V.length){V.forEach(function(v){vd.insertAdjacentHTML('beforeend','<figure><video controls preload="none"'+(v[2]?' poster="'+v[2]+'"':'')+' src="'+v[1]+'"></video><figcaption>'+v[0]+'</figcaption></figure>')})}else{vd.innerHTML='<a class="pill dark" style="color:#fff;display:inline-block" href="https://www.tiktok.com/@agenciacreativaalava">Ver nuestros videos en TikTok</a>'}
 var T=[['Samuel Alava','Diseño gráfico','equipo-samuel.jpg'],['Kate Asencios','Administración','equipo-andrea.jpg']],tm2=document.getElementById('team');
 T.forEach(function(p){tm2.insertAdjacentHTML('beforeend','<figure><img src="images/'+p[2]+'" alt="'+p[0]+'"><b>'+p[0]+'</b><span>'+p[1]+'</span></figure>')});
-document.getElementById('yp2').onclick=function(){d.showModal()};
-var d=document.getElementById("dlg");document.getElementById("yp").onclick=function(){d.showModal()};document.getElementById("cl").onclick=function(){d.close()};document.getElementById("qb").onclick=function(){var b=d.classList.toggle("big");this.textContent=b?"REDUCIR CÓDIGO QR":"AMPLIAR CÓDIGO QR"};
+var d=document.getElementById("dlg");
+
+document.getElementById("yp2").onclick=function(){
+  d.showModal();
+};
+
+document.getElementById("cl").onclick=function(){
+  d.close();
+};
+
+document.getElementById("qb").onclick=function(){
+  var b=d.classList.toggle("big");
+  this.textContent=b?"REDUCIR CÓDIGO QR":"AMPLIAR CÓDIGO QR";
+};
 set("todos");
 </script>
 </body>
