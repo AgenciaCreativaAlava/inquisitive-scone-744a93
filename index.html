@@ -296,6 +296,41 @@ header nav a:hover {
     <img src="images/logo-alava-blanco.png" alt="Agencia Creativa Alava">
     <span>Agencia Creativa Alava</span>
 </a>
+    /* ENCABEZADO MOVIL: LOGO IZQUIERDA Y MENU DERECHA */
+@media (max-width: 600px) {
+  header .contenedor {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  header .marca {
+    flex: 0 0 auto;
+  }
+
+  header .marca img {
+    height: 32px;
+    max-width: 105px;
+  }
+
+  header nav {
+    display: flex;
+    flex: 1;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  header nav a {
+    font-size: 10px;
+    white-space: nowrap;
+  }
+}
 </style>
 </head>
 <body>
