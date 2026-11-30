@@ -22,7 +22,31 @@ a{color:inherit;text-decoration:none}
 .search input{flex:1;border:0;padding:11px 18px;font:inherit;font-size:14px;color:#2b2f36;background:#fff;min-width:0;outline:0}
 .search button{border:0;background:var(--top);color:#fff;width:58px;cursor:pointer;font-size:16px}
 .social{display:flex;gap:8px}
-.social a{width:28px;height:28px;border-radius:50%;background:#fff;color:var(--top);display:grid;place-items:center;font-weight:800;font-size:12px}
+.social a{width:34px;height:34px;display:grid;place-items:center}.social img{width:24px;height:24px;transition:filter .2s}
+.social a,.fl a,.fl button,.pill,.card,.gal img{transition:transform .22s ease,box-shadow .22s ease}
+.social a:hover,.social a:focus-visible{transform:translateY(-5px) scale(1.28)}
+.social a:hover img{filter:drop-shadow(0 5px 6px rgba(0,0,0,.4))}
+.fl a:hover,.fl button:hover{transform:translateY(-5px) scale(1.14);box-shadow:0 10px 20px rgba(0,0,0,.4)}
+.pill:hover{transform:translateY(-3px);box-shadow:0 8px 14px rgba(0,0,0,.28)}
+.card:hover{transform:translateY(-5px);box-shadow:0 10px 22px rgba(0,0,0,.18)}
+.gal img:hover{transform:scale(1.04)}
+.card .img{transition:font-size .25s ease}.card:hover .img{font-size:56px}.card:hover h3{color:var(--top)}
+.vid figure,.team figure,.side button,.mega button,.cta{transition:transform .22s ease,box-shadow .22s ease,color .2s}
+.vid figure:hover{transform:translateY(-5px)}.vid figure:hover video{box-shadow:0 10px 22px rgba(0,0,0,.28)}
+.team figure:hover{transform:translateY(-5px) scale(1.05)}
+.side button:hover{color:var(--top);transform:translateX(6px)}
+.mega button:hover{transform:translateX(5px)}
+.cta:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,0,0,.25)}
+.bar a,.bar .cat,.card a,.dots button,.ar,.search button,.yp #qb,.yp .x{transition:transform .22s ease,box-shadow .22s ease,filter .2s}
+.bar a:hover,.bar .cat:hover,.card a:hover,.yp #qb:hover{transform:translateY(-3px)}
+.dots button:hover{transform:scale(1.4)}
+.ar:hover{transform:translateY(-50%) scale(1.18);box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.search button:hover{filter:brightness(1.25)}
+.yp #qb:hover{box-shadow:0 10px 18px rgba(91,31,166,.45)}
+.yp .x:hover{transform:scale(1.25)}
+@media (prefers-reduced-motion:reduce){.bar a,.bar .cat,.card a,.dots button,.ar,.search button,.yp #qb,.yp .x{transition:none}.bar a:hover,.bar .cat:hover,.card a:hover,.yp #qb:hover,.dots button:hover,.yp .x:hover{transform:none}.ar:hover{transform:translateY(-50%)}}
+@media (prefers-reduced-motion:reduce){.vid figure,.team figure,.side button,.mega button,.cta,.card .img{transition:none}.vid figure:hover,.team figure:hover,.side button:hover,.mega button:hover,.cta:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.social a,.fl a,.fl button,.pill,.card,.gal img{transition:none}.social a:hover,.fl a:hover,.fl button:hover,.pill:hover,.card:hover,.gal img:hover{transform:none}}
 .phones{margin-left:auto;font-weight:700;font-size:15px;line-height:1.25;text-align:right}
 .bar{background:linear-gradient(100deg,#c8341f,#ac0f3b 55%,#b50e45);color:#fff;position:sticky;top:0;z-index:20}
 .bar .in{max-width:1240px;margin:auto;display:flex;align-items:center;gap:26px;padding:10px 20px;overflow-x:auto;white-space:nowrap}
@@ -40,6 +64,19 @@ a{color:inherit;text-decoration:none}
 .mf{max-width:1240px;margin:auto;padding:4px 20px 18px}
 .mf button{color:var(--top);font-weight:700}
 .wrap,.sec{scroll-margin-top:56px}
+.yp{padding:0;overflow:hidden;width:min(360px,92vw);border-radius:22px;background:#fff;color:#444}
+.yp .yh{background:linear-gradient(160deg,#8a2be2,#5b1fa6);color:#fff;padding:22px 20px 20px}
+.yp .yh img{width:76px;height:76px;border-radius:50%;border:3px solid #fff;object-fit:cover;background:#fff;display:block;margin:0 auto 10px}
+.yp h3{margin:0 0 6px;font-size:24px}
+.yp .yh span{font-size:12px;letter-spacing:2px;font-weight:700}
+.yp .yb{padding:20px 22px 22px}
+.yp .yb p{margin:0 0 14px;font-size:14px}
+.yp #qr{width:230px;max-width:100%;border:1px solid #eee;border-radius:12px;display:block;margin:0 auto 16px}
+.yp.big #qr{width:100%}
+.yp #qb{background:linear-gradient(90deg,#7b2fd0,#5b1fa6);color:#fff;border:0;border-radius:30px;padding:12px 26px;font:inherit;font-weight:800;letter-spacing:1px;font-size:14px;cursor:pointer;box-shadow:0 6px 14px rgba(91,31,166,.35)}
+.yp .yb .sm{margin:14px 0 8px;color:#555}
+.yp b{font-size:12px;letter-spacing:1.4px;color:#6b2a9e}
+.yp .x{position:absolute;top:10px;right:14px;background:none;border:0;color:#fff;font-size:30px;line-height:1;padding:0;cursor:pointer;z-index:2}
 .sec{max-width:1240px;margin:auto;padding:50px 20px;border-top:1px solid var(--line)}
 .sec h2{margin:0 0 8px;font-size:clamp(26px,4vw,34px)}
 .sec>p{color:var(--muted);margin:0 0 24px}
@@ -109,9 +146,10 @@ dialog button{background:var(--btn);color:#fff;border:0;border-radius:30px;paddi
  <a class="logo" href="#"><img src="images/logo-alava-blanco.png" alt="Logo Agencia Creativa Alava" onerror="this.style.display='none'"><span>AGENCIA CREATIVA ALAVA<small>Tu marca, con orden y estilo</small></span></a>
  <form class="search" onsubmit="return false"><input id="q" type="search" placeholder="Buscar servicios o palabras clave..." aria-label="Buscar servicios"><button aria-label="Buscar">&#128269;</button></form>
  <div class="social">
-  <a href="https://web.facebook.com/profile.php?id=61596953763336" aria-label="Facebook">f</a>
-  <a href="https://www.instagram.com/sam_alava_oficial/" aria-label="Instagram">ig</a>
-  <a href="https://www.tiktok.com/@agenciacreativaalava" aria-label="TikTok">tt</a>
+  <a href="https://web.facebook.com/profile.php?id=61596953763336" aria-label="Facebook"><img src="https://cdn.simpleicons.org/facebook/FFFFFF" alt=""></a>
+  <a href="https://www.instagram.com/sam_alava_oficial/" aria-label="Instagram"><img src="https://cdn.simpleicons.org/instagram/FFFFFF" alt=""></a>
+  <a href="https://www.tiktok.com/@agenciacreativaalava" aria-label="TikTok"><img src="https://cdn.simpleicons.org/tiktok/FFFFFF" alt=""></a>
+  <a href="https://wa.me/51994359578" aria-label="WhatsApp"><img src="https://cdn.simpleicons.org/whatsapp/FFFFFF" alt=""></a>
  </div>
  <div class="phones">+51 994 359 578<br>alavaagenciacreativa@gmail.com</div>
 </div></header>
@@ -158,7 +196,7 @@ dialog button{background:var(--btn);color:#fff;border:0;border-radius:30px;paddi
  <button id="yp" aria-label="Pagar con Yape">Yape</button>
  <a href="https://wa.me/51994359578" aria-label="WhatsApp"><svg viewBox="0 0 32 32" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11 19.8L3 29l6.4-2A13 13 0 1 0 16 3zm0 2.4A10.6 10.6 0 1 1 9.9 24l-.4-.2-3.7 1.2 1.2-3.6-.3-.4A10.6 10.6 0 0 1 16 5.4zm-4 5.3c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.8c.2.3 2.6 4.1 6.4 5.6 3.1 1.2 3.8 1 4.5.9.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.4-.3-.8-.5l-2.5-1.2c-.3-.1-.6-.2-.8.2-.3.4-1 1.2-1.2 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.3-2.1-2.7-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.6.1-.3.1-.5 0-.7l-1.1-2.7c-.3-.7-.6-.6-.8-.6z"/></svg></a>
 </div>
-<dialog id="dlg"><h3 style="margin:0">¡Paga con Yape!</h3><p style="margin:4px 0;color:var(--muted);font-size:14px">Agencia Creativa Alava</p><img src="images/yape-qr.png" alt="Código QR de Yape" style="width:220px;max-width:100%;border-radius:10px;margin:12px auto;display:block"><button id="cl">Cerrar</button></dialog>
+<dialog id="dlg" class="yp"><button id="cl" class="x" aria-label="Cerrar">&times;</button><div class="yh"><img src="logo.png" alt="Logo Alava"><h3>¡Paga con Yape!</h3><span>AGENCIA CREATIVA ALAVA</span></div><div class="yb"><p>Escanea el código QR desde tu aplicación Yape.</p><img id="qr" src="images/yape-qr.png" alt="Código QR de Yape"><button id="qb">AMPLIAR CÓDIGO QR</button><p class="sm">Escanea y realiza tu pago de forma rápida y segura.</p><b>ALAVA • CREATIVIDAD Y PUBLICIDAD</b></div></dialog>
 <script>
 var S=[
 ["Diseño gráfico","Piezas visuales para tu negocio y tus redes.","publicidad","&#127912;"],
@@ -225,7 +263,7 @@ if(V.length){V.forEach(function(v){vd.insertAdjacentHTML('beforeend','<figure><v
 var T=[['Samuel Alava','Diseño gráfico','equipo-samuel.jpg'],['Kate Asencios','Administración','equipo-andrea.jpg']],tm2=document.getElementById('team');
 T.forEach(function(p){tm2.insertAdjacentHTML('beforeend','<figure><img src="images/'+p[2]+'" alt="'+p[0]+'"><b>'+p[0]+'</b><span>'+p[1]+'</span></figure>')});
 document.getElementById('yp2').onclick=function(){d.showModal()};
-var d=document.getElementById("dlg");document.getElementById("yp").onclick=function(){d.showModal()};document.getElementById("cl").onclick=function(){d.close()};
+var d=document.getElementById("dlg");document.getElementById("yp").onclick=function(){d.showModal()};document.getElementById("cl").onclick=function(){d.close()};document.getElementById("qb").onclick=function(){var b=d.classList.toggle("big");this.textContent=b?"REDUCIR CÓDIGO QR":"AMPLIAR CÓDIGO QR"};
 draw();
 </script>
 </body>
