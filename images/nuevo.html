@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agencia Creativa Alava | Tu marca, con orden y estilo</title>
+<style>
+:root{--top:#c8143f;--bar:#d9264a;--btn:#a30f35;--grad:linear-gradient(100deg,#e23d2b,#c8144a 55%,#d91256);--bg:#f6f6f7;--card:#fff;--text:#2b2f36;--muted:#5d6470;--line:#e3e5ea;--wa:#25b34b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme="light"]){}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171c;--card:#1d2128;--text:#eceff4;--muted:#a9b1bf;--line:#2c323c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171c;--card:#1d2128;--text:#eceff4;--muted:#a9b1bf;--line:#2c323c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+a{color:inherit;text-decoration:none}
+.top{background:var(--grad);color:#fff}
+.top .in{max-width:1240px;margin:auto;display:flex;align-items:center;gap:20px;padding:12px 20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;line-height:1.05;letter-spacing:-.3px;white-space:nowrap}.logo img{height:46px;width:auto;display:block}
+.logo small{display:block;font-size:11px;font-weight:600;opacity:.85;letter-spacing:.4px}
+.search{flex:1;display:flex;background:#fff;border-radius:30px;overflow:hidden;border:2px solid #f08a90;max-width:620px}
+.search input{flex:1;border:0;padding:11px 18px;font:inherit;font-size:14px;color:#2b2f36;background:#fff;min-width:0;outline:0}
+.search button{border:0;background:var(--top);color:#fff;width:58px;cursor:pointer;font-size:16px}
+.social{display:flex;gap:8px}
+.social a{width:28px;height:28px;border-radius:50%;background:#fff;color:var(--top);display:grid;place-items:center;font-weight:800;font-size:12px}
+.phones{margin-left:auto;font-weight:700;font-size:15px;line-height:1.25;text-align:right}
+.bar{background:linear-gradient(100deg,#c8341f,#ac0f3b 55%,#b50e45);color:#fff;position:sticky;top:0;z-index:20}
+.bar .in{max-width:1240px;margin:auto;display:flex;align-items:center;gap:26px;padding:10px 20px;overflow-x:auto;white-space:nowrap}
+.bar a{font-weight:600;font-size:14.5px}
+.bar .cat{font-weight:800;font-size:15.5px;background:none;border:0;color:#fff;font-family:inherit;cursor:pointer;padding:0}
+.bar .sp{margin-left:auto;display:flex;gap:10px}
+.pill{border:1.5px solid #fff;border-radius:30px;padding:8px 20px;font-weight:700}
+.pill.dark{background:var(--btn);border-color:var(--btn)}
+.mega{position:absolute;left:0;right:0;top:100%;background:var(--card);color:var(--text);box-shadow:0 14px 26px rgba(0,0,0,.28);border-top:3px solid #fff;max-height:70vh;overflow:auto}
+.mg{max-width:1240px;margin:auto;padding:22px 20px 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
+.mega ul{list-style:none;margin:6px 0 0;padding:0}
+.mega button{background:none;border:0;font:inherit;color:var(--muted);cursor:pointer;padding:5px 0;text-align:left;font-size:14.5px}
+.mega button:hover{color:var(--top)}
+.mega .mh{color:var(--top);font-weight:800;font-size:16px;border-bottom:2px solid var(--line);width:100%;padding-bottom:6px}
+.mf{max-width:1240px;margin:auto;padding:4px 20px 18px}
+.mf button{color:var(--top);font-weight:700}
+.wrap{scroll-margin-top:56px}
+.hero{position:relative;min-height:340px;display:grid;place-items:center;text-align:center;color:#fff;padding:40px 20px;overflow:hidden;
+background:radial-gradient(circle at 18% 85%,rgba(255,255,255,.18) 0 90px,transparent 91px),radial-gradient(circle at 82% 78%,rgba(255,255,255,.12) 0 70px,transparent 71px),radial-gradient(circle at 70% 20%,rgba(255,255,255,.1) 0 120px,transparent 121px),linear-gradient(120deg,#e23d2b,#c8144a 55%,#d91256)}
+.hero:after{content:none}
+.hero{min-height:400px}
+.sl{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:40px 70px;background-size:cover;background-position:center;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}
+.sl.on{opacity:1;visibility:visible;z-index:1}
+.sl.img{background-image:var(--d)}
+.sl.img>div{display:none}
+@media (max-width:700px){.sl.img{background-image:var(--m)}}
+.sl>div{position:relative;z-index:2;max-width:760px}
+.ar{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:var(--top);font-size:28px;line-height:1;cursor:pointer}
+.ar.l{left:14px}.ar.r{right:14px}
+.dots{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:center;gap:9px;z-index:5}
+.dots button{width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:transparent;padding:0;cursor:pointer}
+.dots button.on{background:#fff}
+.hero p{margin:0 0 6px;font-size:26px;font-weight:600}
+.hero h1,.hero h2{margin:0 0 22px;font-size:clamp(34px,6vw,54px);line-height:1.1;font-weight:800}
+.hero .pill{display:inline-block;margin:4px}
+.hero .pill.dark{background:#fff;color:var(--top);border-color:#fff}
+.wrap{max-width:1240px;margin:auto;padding:48px 20px 70px;display:grid;grid-template-columns:260px 1fr;gap:40px}
+.side{background:var(--card);border-radius:12px;padding:18px 20px;align-self:start;box-shadow:0 1px 6px rgba(0,0,0,.08);position:sticky;top:64px}
+.side h4{margin:0 0 8px;font-size:16px}
+.side button{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 0;font:inherit;font-size:15px;color:var(--muted);cursor:pointer;border-bottom:1px solid var(--line)}
+.side button:last-child{border:0}
+.side button.on{color:var(--top);font-weight:700}
+.main h2{margin:0 0 10px;font-size:clamp(28px,4vw,38px);font-weight:700;line-height:1.15}
+.main>p{margin:0 0 30px;color:var(--muted);max-width:720px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.08);display:flex;flex-direction:column}
+.card .img{height:130px;display:grid;place-items:center;font-size:44px;color:#fff;background:linear-gradient(135deg,var(--top),var(--bar))}
+.card.arq .img{background:linear-gradient(135deg,#2b2f36,#5d6470)}
+.card .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:16.5px}
+.card p{margin:0;font-size:14px;color:var(--muted);flex:1}
+.card a{margin-top:10px;color:var(--top);font-weight:700;font-size:14px}
+:root[data-theme="dark"] .card a{color:#ff8a8f}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card a{color:#ff8a8f}}
+.none{display:none;color:var(--muted);padding:20px 0}
+.cta{margin-top:50px;background:var(--grad);color:#fff;border-radius:14px;padding:30px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta h3{margin:0 0 4px;font-size:24px}
+.cta p{margin:0;opacity:.9}
+footer{background:var(--grad);color:#fff;text-align:center;padding:26px 20px;font-size:14px}
+.fl{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;z-index:30}
+.fl a,.fl button{width:56px;height:56px;border-radius:50%;border:0;display:grid;place-items:center;color:#fff;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer;font:inherit;font-weight:800;font-size:13px}
+.fl a{background:var(--wa);font-size:22px}
+.fl button{background:#6b2a9e}
+dialog{border:0;border-radius:14px;padding:26px;text-align:center;max-width:340px;background:var(--card);color:var(--text)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog .qr{width:200px;height:200px;margin:12px auto;border:2px dashed var(--line);border-radius:10px;display:grid;place-items:center;color:var(--muted);font-size:13px;padding:14px}
+dialog button{background:var(--btn);color:#fff;border:0;border-radius:30px;padding:9px 22px;font:inherit;font-weight:700;cursor:pointer}
+@media (max-width:860px){.top .in{flex-wrap:wrap}.phones{display:none}.search{order:3;flex-basis:100%;max-width:none}.social{margin-left:auto}.wrap{grid-template-columns:1fr;padding-top:30px}.side{position:static;display:flex;flex-wrap:wrap;gap:6px 14px}.side h4{width:100%}.side button{width:auto;border:0;padding:6px 0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+ <a class="logo" href="#"><img src="images/logo-alava-blanco.png" alt="Logo Agencia Creativa Alava" onerror="this.style.display='none'"><span>AGENCIA CREATIVA ALAVA<small>Tu marca, con orden y estilo</small></span></a>
+ <form class="search" onsubmit="return false"><input id="q" type="search" placeholder="Buscar servicios o palabras clave..." aria-label="Buscar servicios"><button aria-label="Buscar">&#128269;</button></form>
+ <div class="social">
+  <a href="https://web.facebook.com/profile.php?id=61596953763336" aria-label="Facebook">f</a>
+  <a href="https://www.instagram.com/sam_alava_oficial/" aria-label="Instagram">ig</a>
+  <a href="https://www.tiktok.com/@agenciacreativaalava" aria-label="TikTok">tt</a>
+ </div>
+ <div class="phones">+51 994 359 578<br>alavaagenciacreativa@gmail.com</div>
+</div></header>
+<nav class="bar"><div class="in">
+ <button class="cat" id="cb" aria-expanded="false" aria-controls="mega">&#9776; CATEGORÍAS</button>
+ <a href="#servicios" data-go="publicidad">Publicidad</a>
+ <a href="#servicios" data-go="arquitectura">Arquitectura</a>
+ <a href="#servicios" data-go="sublimado">Sublimado</a>
+ <a href="#servicios" data-go="modulos">Módulos y Roll screen</a>
+ <div class="sp"><a class="pill" href="#cotizar">Cotizar</a><a class="pill dark" href="https://wa.me/51994359578" >Contacto</a></div>
+</div>
+<div class="mega" id="mega" hidden></div></nav>
+<section class="hero" id="hero" aria-roledescription="carrusel" aria-label="Portadas"><div id="slides"></div><button class="ar l" aria-label="Portada anterior">&#8249;</button><button class="ar r" aria-label="Portada siguiente">&#8250;</button><div class="dots" id="dots"></div></section>
+<main class="wrap" id="servicios">
+ <aside class="side" aria-label="Categorías">
+  <h4>Todas</h4>
+  <button class="on" data-f="todos">Todos los servicios</button>
+  <button data-f="publicidad">Publicidad</button>
+  <button data-f="arquitectura">Arquitectura</button>
+  <button data-f="sublimado">Sublimado</button>
+  <button data-f="modulos">Módulos y Roll screen</button>
+ </aside>
+ <div class="main">
+  <h2 id="titulo">Todos los servicios</h2>
+  <p id="desc">Diseño, impresión y apoyo técnico para negocios, constructoras, inmobiliarias y estudiantes de arquitectura. Delivery gratis en Pucallpa.</p>
+  <div class="grid" id="grid"></div>
+  <p class="none" id="none">No encontramos servicios con esa palabra. Prueba con "logo", "plano" o "polo".</p>
+  <div class="cta" id="cotizar">
+   <div><h3>Cuéntanos qué necesitas</h3><p>Escríbenos por WhatsApp y te respondemos con una propuesta.</p></div>
+   <a class="pill" href="https://wa.me/51994359578?text=Hola%2C%20quiero%20una%20cotizaci%C3%B3n">Escribir ahora</a>
+  </div>
+ </div>
+</main>
+<footer>© 2026 Agencia Creativa Alava · Pucallpa, Ucayali, Perú</footer>
+<div class="fl">
+ <button id="yp" aria-label="Pagar con Yape">Yape</button>
+ <a href="https://wa.me/51994359578" aria-label="WhatsApp">&#9990;</a>
+</div>
+<dialog id="dlg"><h3 style="margin:0">¡Paga con Yape!</h3><p style="margin:4px 0;color:var(--muted);font-size:14px">Agencia Creativa Alava</p><div class="qr">Aquí va tu código QR de Yape (images/yape-qr.png)</div><button id="cl">Cerrar</button></dialog>
+<script>
+var S=[
+["Diseño gráfico","Piezas visuales para tu negocio y tus redes.","publicidad","&#127912;"],
+["Logotipos e identidad","Logo y línea gráfica para que tu marca se reconozca.","publicidad","&#10070;"],
+["Volantes y papelería","Flyers, brochures, catálogos y tarjetas.","publicidad","&#128196;"],
+["Banners y gigantografías","Publicidad exterior e interior en gran formato.","publicidad","&#128444;"],
+["Sublimado de polos","Polos y ropa deportiva con tu diseño.","sublimado","&#128085;"],
+["Merchandising","Productos promocionales y bolsas de panetón personalizadas.","sublimado","&#127873;"],
+["Roll screen","Soporte portátil con tu banner, listo para eventos.","modulos","&#128220;"],
+["Módulos publicitarios","Módulos, carpas y activaciones de marca completas.","modulos","&#9978;"],
+["Desglose de planos","Planos listos para corte láser: despiece y numeración.","arquitectura","&#128208;"],
+["SketchUp y modelado 3D","Modelado y renders para proyectos.","arquitectura","&#127968;"],
+["Vectorización de planos","Preparación de archivos y optimización para corte.","arquitectura","&#9999;"],
+["Maquetas y apoyo académico","Atención a estudiantes del 1.º al 10.º ciclo.","arquitectura","&#127959;"]];
+var N={todos:["Todos los servicios","Diseño, impresión y apoyo técnico para negocios, constructoras, inmobiliarias y estudiantes de arquitectura. Delivery gratis en Pucallpa."],publicidad:["Publicidad","Diseño, impresión y soluciones publicitarias para tu negocio."],arquitectura:["Arquitectura","Apoyo técnico y académico para estudiantes y proyectos de arquitectura."],sublimado:["Sublimado","Polos, ropa deportiva y productos personalizados."],modulos:["Módulos y Roll screen","Soluciones para eventos, ferias y activaciones de marca."]};
+var g=document.getElementById("grid"),q=document.getElementById("q"),cur="todos";
+function draw(){var t=q.value.trim().toLowerCase(),n=0;g.innerHTML="";
+S.forEach(function(s){if((cur=="todos"||s[2]==cur)&&(!t||(s[0]+" "+s[1]).toLowerCase().indexOf(t)>-1)){n++;
+g.insertAdjacentHTML("beforeend",'<article class="card '+(s[2]=="arquitectura"?"arq":"")+'"><div class="img">'+s[3]+'</div><div class="b"><h3>'+s[0]+'</h3><p>'+s[1]+'</p><a href="https://wa.me/51994359578?text='+encodeURIComponent("Hola, quiero cotizar: "+s[0])+'">Cotizar</a></div></article>')}});
+document.getElementById("none").style.display=n?"none":"block"}
+function set(f){cur=f;document.getElementById("titulo").textContent=N[f][0];document.getElementById("desc").textContent=N[f][1];
+document.querySelectorAll(".side button").forEach(function(b){b.classList.toggle("on",b.dataset.f==f)});draw()}
+document.querySelectorAll(".side button").forEach(function(b){b.onclick=function(){set(b.dataset.f)}});
+document.querySelectorAll("[data-go]").forEach(function(a){a.onclick=function(){set(a.dataset.go)}});
+q.oninput=draw;
+var m=document.getElementById('mega'),cb=document.getElementById('cb'),O=['publicidad','sublimado','modulos','arquitectura'],h='<div class="mg">';
+O.forEach(function(c){h+='<div><button class="mh" data-c="'+c+'">'+N[c][0]+'</button><ul>';S.forEach(function(s){if(s[2]==c)h+='<li><button data-c="'+c+'">'+s[0]+'</button></li>'});h+='</ul></div>'});
+h+='</div><div class="mf"><button data-c="todos">Ver todos los servicios</button></div>';m.innerHTML=h;
+function tg(o){m.hidden=!o;cb.setAttribute('aria-expanded',o)}
+cb.onclick=function(e){e.stopPropagation();tg(m.hidden)};
+m.onclick=function(e){var c=e.target.dataset&&e.target.dataset.c;if(c){q.value='';set(c);tg(false);document.getElementById('servicios').scrollIntoView()}};
+document.addEventListener('click',function(e){if(!m.contains(e.target))tg(false)});
+document.addEventListener('keydown',function(e){if(e.key=='Escape')tg(false)});
+/* PORTADAS: cambia img por la ruta de tu foto, por ejemplo 'images/portada1.jpg'. Sin foto se ve el degradado. */
+var P=[
+{img:'images/portada-1.jpg',m:'images/portada1-mobile.png',p:'Pucallpa, Ucayali',t:'Tu marca, con orden y estilo',b:'Pedir cotización por WhatsApp',l:'https://wa.me/51994359578?text=Hola%2C%20quiero%20una%20cotizaci%C3%B3n'},
+{img:'images/portada-2.jpg',m:'images/portada2-mobile.png',p:'Banners, roll screen y módulos',t:'Publicidad que se hace notar',b:'Ver publicidad',c:'publicidad'},
+{img:'images/portada-3.jpg',m:'images/portada3-mobile.png',p:'Planos para corte láser, SketchUp y maquetas',t:'Apoyo en arquitectura',b:'Ver arquitectura',c:'arquitectura'}];
+var sl=document.getElementById('slides'),dt=document.getElementById('dots'),hr=document.getElementById('hero'),ix=0,tm,x0=null;
+P.forEach(function(s,k){var d=document.createElement('div'),H=k?'h2':'h1';d.className='sl'+(s.img?' img':'');if(s.img){d.style.setProperty('--d','url('+s.img+')');d.style.setProperty('--m','url('+(s.m||s.img)+')')}
+d.innerHTML='<div><p>'+s.p+'</p><'+H+'>'+s.t+'</'+H+'><a class="pill dark" href="'+(s.l||'#servicios')+'"'+(s.c?' data-c="'+s.c+'"':'')+'>'+s.b+'</a></div>';sl.appendChild(d);
+var b=document.createElement('button');b.setAttribute('aria-label','Portada '+(k+1));b.onclick=function(){go(k);au()};dt.appendChild(b)});
+function go(n){ix=(n+P.length)%P.length;[].forEach.call(sl.children,function(e,k){e.classList.toggle('on',k==ix);e.setAttribute('aria-hidden',k!=ix)});[].forEach.call(dt.children,function(e,k){e.classList.toggle('on',k==ix)})}
+function au(){clearInterval(tm);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)tm=setInterval(function(){go(ix+1)},5000)}
+document.querySelector('.ar.l').onclick=function(){go(ix-1);au()};
+document.querySelector('.ar.r').onclick=function(){go(ix+1);au()};
+hr.onmouseenter=function(){clearInterval(tm)};hr.onmouseleave=au;
+hr.ontouchstart=function(e){x0=e.touches[0].clientX};
+hr.ontouchend=function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50){go(ix+(dx<0?1:-1));au()}x0=null};
+sl.onclick=function(e){var c=e.target.dataset&&e.target.dataset.c;if(c){q.value='';set(c)}};
+go(0);au();
+var d=document.getElementById("dlg");document.getElementById("yp").onclick=function(){d.showModal()};document.getElementById("cl").onclick=function(){d.close()};
+draw();
+</script>
+</body>
+</html>
