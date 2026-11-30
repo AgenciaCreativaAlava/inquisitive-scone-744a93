@@ -108,16 +108,23 @@ nav{gap:1rem}
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  padding: 2px 0;
 }
 
 .marca img {
-  height: 52px;
+  height: 36px;
   width: auto;
-  max-width: 240px;
+  max-width: 150px;
   flex-shrink: 0;
   object-fit: contain;
   border-radius: 0;
+}
+
+@media (min-width: 768px) {
+  .marca img {
+    height: 56px;
+    max-width: 260px;
+  }
+}
 }
 
   nav {
