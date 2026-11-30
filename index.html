@@ -455,7 +455,7 @@ header nav a:hover {
 var C=window.ALAVA_CONFIG||{};
 var cont=document.getElementById("carrusel"),pt=C.portadas||[];
 if(cont&&pt.length){
- pt.forEach(function(p,k){var im=new Image();im.src=p.src;im.alt=p.alt||"";im.className="slide"+(k===0?" activa":"");if(k>0){im.loading="lazy";im.setAttribute("aria-hidden","true")}cont.appendChild(im)});
+  pt.forEach(function(p,k){var im=new Image();im.src=(window.matchMedia("(max-width: 600px)").matches && p.mobileSrc)?p.mobileSrc:p.src;im.alt=p.alt||"";im.className="slide"+(k===0?" activa":"");if(k>0){im.loading="lazy";im.setAttribute("aria-hidden","true")}cont.appendChild(im)});
  var sl=cont.querySelectorAll(".slide"),dots=[],i=0,t=null;
  function ir(n){sl[i].classList.remove("activa");sl[i].setAttribute("aria-hidden","true");i=(n+sl.length)%sl.length;sl[i].classList.add("activa");sl[i].removeAttribute("aria-hidden");dots.forEach(function(d,k){d.setAttribute("aria-current",k===i)})}
  if(sl.length>1){
