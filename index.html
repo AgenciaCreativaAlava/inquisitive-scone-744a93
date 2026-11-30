@@ -169,6 +169,38 @@ header nav a:hover {
     opacity: .75;
 }
 
+/* COLORES OFICIALES DE REDES ALAVA */
+
+.redes-sociales a:nth-child(1) {
+    background: linear-gradient(45deg, #833AB4, #E1306C, #FCAF45);
+}
+
+.redes-sociales a:nth-child(2) {
+    background: #1877F2;
+}
+
+.redes-sociales a:nth-child(3) {
+    background: #000000;
+}
+
+.redes-sociales a:nth-child(4) {
+    background: #25D366;
+}
+
+.redes-sociales img {
+    width: 38px;
+    height: 38px;
+    filter: brightness(0) invert(1);
+    object-fit: contain;
+}
+
+.redes-sociales a {
+    width: 68px;
+    height: 68px;
+    border-radius: 18px;
+    background-clip: padding-box;
+}
+
 </style>
 </head>
 <body>
@@ -239,25 +271,43 @@ header nav a:hover {
 
 <div class="redes-sociales">
 
+  
+<div class="redes-sociales">
+
+  <!-- INSTAGRAM -->
   <a href="https://instagram.com/sam_alava_oficial"
-     target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+     target="_blank" rel="noopener noreferrer"
+     aria-label="Instagram"
+     style="background:linear-gradient(45deg,#833AB4,#E1306C,#FCAF45) !important;">
     <img src="https://cdn.simpleicons.org/instagram/FFFFFF" alt="Instagram">
   </a>
 
+  <!-- FACEBOOK -->
   <a href="https://web.facebook.com/profile.php?id=61596953763336"
-     target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-   <img src="https://cdn.simpleicons.org/facebook/FFFFFF" alt="Facebook">
+     target="_blank" rel="noopener noreferrer"
+     aria-label="Facebook"
+     style="background:#1877F2 !important;">
+    <img src="https://cdn.simpleicons.org/facebook/FFFFFF" alt="Facebook">
   </a>
 
+  <!-- TIKTOK -->
   <a href="https://www.tiktok.com/@agenciacreativaalava"
-     target="_blank" rel="noopener noreferrer" aria-label="TikTok">
-   <img src="https://cdn.simpleicons.org/tiktok/FFFFFF" alt="TikTok">
+     target="_blank" rel="noopener noreferrer"
+     aria-label="TikTok"
+     style="background:#000000 !important;">
+    <img src="https://cdn.simpleicons.org/tiktok/FFFFFF" alt="TikTok">
   </a>
 
+  <!-- WHATSAPP -->
   <a href="https://wa.me/51994359578"
-     target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+     target="_blank" rel="noopener noreferrer"
+     aria-label="WhatsApp"
+     style="background:#25D366 !important;">
     <img src="https://cdn.simpleicons.org/whatsapp/FFFFFF" alt="WhatsApp">
   </a>
+
+</div>
+
 
 </div>
 
@@ -778,17 +828,19 @@ if(eq.length){document.getElementById("equipo").hidden=false;var ps=document.get
     flex-wrap: wrap;
 }
 
+
 .redes-sociales a {
-    width: 58px;
-    height: 58px;
-    background: #FFFFFF;
+    width: 68px;
+    height: 68px;
+    background: transparent;
     border-radius: 15px;
     display: flex;
     align-items: center;
     justify-content: center;
     transition: all .3s ease;
-    box-shadow: 0 5px 15px rgba(0,0,0,.15);
+    box-shadow: 0 5px 15px rgba(0,0,0,.18);
 }
+
 
 .redes-sociales a:hover {
     transform: translateY(-5px);
@@ -816,6 +868,32 @@ if(eq.length){document.getElementById("equipo").hidden=false;var ps=document.get
         width: 27px;
         height: 27px;
     }
+}
+
+/* CORRECCION FINAL - ICONOS ALAVA */
+
+.redes-sociales a:nth-child(1) {
+    background: linear-gradient(45deg, #833AB4, #E1306C, #FCAF45) !important;
+}
+
+.redes-sociales a:nth-child(2) {
+    background: #1877F2 !important;
+}
+
+.redes-sociales a:nth-child(3) {
+    background: #000000 !important;
+}
+
+.redes-sociales a:nth-child(4) {
+    background: #25D366 !important;
+}
+
+.redes-sociales img {
+    width: 38px !important;
+    height: 38px !important;
+    filter: brightness(0) invert(1) !important;
+    opacity: 1 !important;
+    display: block !important;
 }
 
 </style>
