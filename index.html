@@ -273,12 +273,21 @@ if(eq.length){document.getElementById("equipo").hidden=false;var ps=document.get
      BOTÓN FLOTANTE YAPE - ALAVA
 =================================== -->
 
+
+<!-- BOTÓN FLOTANTE YAPE - ALAVA -->
 <div class="yape-floating">
-  <button class="yape-button" onclick="abrirYape()" aria-label="Pagar con Yape">
-    <span class="yape-icon">Y</span>
-    <span class="yape-label">Yapear</span>
-  </button>
+
+    <button class="yape-button"
+            onclick="abrirYape()"
+            aria-label="Pagar con Yape">
+
+        <img src="images/yape-flotante.jpg"
+             alt="Paga con Yape - ALAVA">
+
+    </button>
+
 </div>
+
 
 <!-- VENTANA QR -->
 <div class="yape-overlay" id="yapeModal" onclick="cerrarYapeFondo(event)">
@@ -491,6 +500,47 @@ if(eq.length){document.getElementById("equipo").hidden=false;var ps=document.get
     height: 210px;
   }
 }
+  
+/* ===== YAPE ALAVA - DISEÑO PERSONALIZADO ===== */
+
+.yape-button {
+    width: 85px;
+    height: 85px;
+    padding: 0;
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #7423C9;
+    cursor: pointer;
+    box-shadow: 0 6px 22px rgba(70, 20, 120, .4);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.yape-button img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.yape-button:hover {
+    transform: scale(1.10);
+    box-shadow: 0 9px 28px rgba(70, 20, 120, .5);
+}
+
+/* Adaptación para celulares */
+@media (max-width: 480px) {
+    .yape-floating {
+        right: 15px;
+        bottom: 18px;
+    }
+
+    .yape-button {
+        width: 70px;
+        height: 70px;
+    }
+}
+
 </style>
 
 <script>
