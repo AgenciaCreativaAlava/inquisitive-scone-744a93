@@ -138,55 +138,32 @@ footer{background:var(--grad);color:#fff;text-align:center;padding:26px 20px;fon
   gap:12px;
   z-index:30;
 }
-
 .fl a,.fl button{
-  width:56px;
-  height:56px;
+  width:58px;
+  height:58px;
   border-radius:50%;
   border:0;
-  padding:3px;
-  display:grid;
-  place-items:center;
+  padding:0;
+  display:block;
   box-shadow:0 4px 14px rgba(0,0,0,.3);
   cursor:pointer;
   overflow:hidden;
+  position:relative;
 }
-
-.fl a{background:var(--wa);}
-.fl button{background:#6b2a9e;}
+.fl a{background:#25d366;}
+.fl button{background:#6f2c91;}
 
 .fl img{
+  position:absolute;
+  inset:0;
   width:100%;
   height:100%;
-  object-fit:contain;
+  object-fit:cover;
   display:block;
 }
-
-.fl #yp img{
-  width:88%;
-  height:88%;
-  object-fit:contain;
-  object-position:center;
-  display:block;
-  margin:auto;
-  transform:translateY(-2px);
-}
-  .fl img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  display:block;
-}
-
-.fl #yp img{
-  width:88%;
-  height:88%;
-  object-fit:contain;
-  object-position:center;
-  display:block;
-  margin:auto;
-  transform:translateY(-2px);
-}
+.fl #yp img{transform:scale(1.3);}
+.fl a img{transform:scale(1.12);}
+#titulo{scroll-margin-top:70px}
 dialog{border:0;border-radius:14px;padding:26px;text-align:center;max-width:340px;background:var(--card);color:var(--text)}
 dialog::backdrop{background:rgba(0,0,0,.55)}
 dialog .qr{width:200px;height:200px;margin:12px auto;border:2px dashed var(--line);border-radius:10px;display:grid;place-items:center;color:var(--muted);font-size:13px;padding:14px}
@@ -199,7 +176,7 @@ dialog button{background:var(--btn);color:#fff;border:0;border-radius:30px;paddi
 <body>
 <header class="top"><div class="in">
  <a class="logo" href="#"><img src="images/logo-alava-blanco.png" alt="Logo Agencia Creativa Alava" onerror="this.style.display='none'"><span>AGENCIA CREATIVA ALAVA<small>Tu marca, con orden y estilo</small></span></a>
- <form class="search" onsubmit="return false"><input id="q" type="search" placeholder="Buscar servicios o palabras clave..." aria-label="Buscar servicios"><button aria-label="Buscar">&#128269;</button></form>
+ <form class="search"><input id="q" type="search" placeholder="Buscar servicios o palabras clave..." aria-label="Buscar servicios"><button aria-label="Buscar">&#128269;</button></form>
  <div class="social">
   <a href="https://web.facebook.com/profile.php?id=61596953763336" aria-label="Facebook"><img src="https://cdn.simpleicons.org/facebook/FFFFFF" alt=""></a>
   <a href="https://www.instagram.com/sam_alava_oficial/" aria-label="Instagram"><img src="https://cdn.simpleicons.org/instagram/FFFFFF" alt=""></a>
@@ -289,7 +266,24 @@ function set(f){cur=f;document.getElementById("titulo").textContent=N[f][0];docu
 document.querySelectorAll(".side button").forEach(function(b){b.classList.toggle("on",b.dataset.f==f)});draw()}
 document.querySelectorAll(".side button").forEach(function(b){b.onclick=function(){set(b.dataset.f)}});
 document.querySelectorAll("[data-go]").forEach(function(a){a.onclick=function(){set(a.dataset.go)}});
-q.oninput=draw;
+var tb;
+function ir(){
+  document.getElementById('titulo').scrollIntoView({behavior:'smooth'});
+}
+q.oninput=function(){
+  if(cur!='todos'){set('todos')}
+  draw();
+  clearTimeout(tb);
+  if(q.value.trim())tb=setTimeout(ir,500);
+};
+document.querySelector('.search').onsubmit=function(e){
+  e.preventDefault();
+  if(cur!='todos'){set('todos')}
+  draw();
+  ir();
+  q.blur();
+  return false;
+};
 var m=document.getElementById('mega'),cb=document.getElementById('cb'),O=['publicidad','sublimado','modulos','arquitectura','interiores'],h='<div class="mg">';
 O.forEach(function(c){h+='<div><button class="mh" data-c="'+c+'">'+N[c][0]+'</button><ul>';S.forEach(function(s){if(s[2]==c)h+='<li><button data-c="'+c+'">'+s[0]+'</button></li>'});h+='</ul></div>'});
 h+='</div><div class="mf"><button data-c="todos">Ver todos los servicios</button></div>';m.innerHTML=h;
