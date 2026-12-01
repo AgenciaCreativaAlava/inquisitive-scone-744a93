@@ -196,11 +196,11 @@ dialog button{background:var(--btn);color:#fff;border:0;border-radius:30px;paddi
 <nav class="bar"><div class="in">
  <button class="cat" id="cb" aria-expanded="false" aria-controls="mega">&#9776; CATEGORÍAS</button>
  <a href="#servicios" data-go="publicidad">Publicidad</a>
+ <a href="#servicios" data-go="sublimado">Sublimado</a>
+ <a href="#servicios" data-go="modulos">Módulos y Roll screen</a>
  <a href="#servicios" data-go="arquitectura">Arquitectura</a>
  <a href="#servicios" data-go="interiores">Interiores</a>
  <a href="#trabajos">Trabajos</a>
- <a href="#servicios" data-go="sublimado">Sublimado</a>
- <a href="#servicios" data-go="modulos">Módulos y Roll screen</a>
  <div class="sp"><a class="pill" href="#cotizar">Cotizar</a><a class="pill dark" href="https://wa.me/51994359578" >Contacto</a></div>
 </div>
 <div class="mega" id="mega" hidden></div></nav>
@@ -210,10 +210,10 @@ dialog button{background:var(--btn);color:#fff;border:0;border-radius:30px;paddi
   <h4>Todas</h4>
   <button class="on" data-f="todos">Todos los servicios</button>
   <button data-f="publicidad">Publicidad</button>
-  <button data-f="arquitectura">Arquitectura</button>
-  <button data-f="interiores">Interiores y remodelaciones</button>
   <button data-f="sublimado">Sublimado</button>
   <button data-f="modulos">Módulos y Roll screen</button>
+  <button data-f="arquitectura">Arquitectura</button>
+  <button data-f="interiores">Interiores y remodelaciones</button>
  </aside>
  <div class="main">
   <h2 id="titulo">Todos los servicios</h2>
@@ -259,13 +259,13 @@ var S=[
 ["Merchandising","Productos promocionales y bolsas de panetón personalizadas.","sublimado","&#127873;"],
 ["Roll screen","Soporte portátil con tu banner, listo para eventos.","modulos","&#128220;"],
 ["Módulos publicitarios","Módulos, carpas y activaciones de marca completas.","modulos","&#9978;"],
-["Desglose de planos","Editamos tus Planos y lo dejamos listo para corte láser, despiece de AUTOCAD.","arquitectura","&#128208;"],
+["Desglose de planos","Planos listos para corte láser: despiece y numeración.","arquitectura","&#128208;"],
 ["SketchUp y modelado 3D","Modelado y renders para proyectos.","arquitectura","&#127968;"],
 ["Vectorización de planos","Preparación de archivos y optimización para corte.","arquitectura","&#9999;"],
 ["Maquetas y apoyo académico","Atención a estudiantes del 1.º al 10.º ciclo.","arquitectura","&#127959;"],
 ["Diseño de interiores","Propuestas de ambientes con modelado 3D y renders.","interiores","&#128715;"],
 ["Remodelaciones","Planos y propuesta para remodelar tu local o vivienda.","interiores","&#128296;"]];
-var IM={"Diseño gráfico":"DISEÑO GRAFICO-1.png","Logotipos e identidad":"DISEÑO GRAFICO-2.png","Volantes y papelería":"VOLANTES-3.png","Banners y gigantografías":"gigantografia-4.png","Sublimado de polos":"SUBLIMADO.POLO-1.png","Merchandising":"MERCHADESING-5.png","Roll screen":"roll-screen.jpg","Módulos publicitarios":"modulos.jpg","Desglose de planos":"PLANOS-6.png","SketchUp y modelado 3D":"arquitectura-2.png","Vectorización de planos":"arquitectura-3.png","Maquetas y apoyo académico":"apoyo-arquitectura.jpg","Diseño de interiores":"arquitectura-4.png","Remodelaciones":"arquitectura-2.png"};
+var IM={"Diseño gráfico":"DISEÑO GRAFICO-1.png","Logotipos e identidad":"DISEÑO GRAFICO-2.png","Volantes y papelería":"VOLANTES-3.png","Banners y gigantografías":"gigantografia-4.png","Sublimado de polos":"SUBLIMADO.POLO-1.png","Merchandising":"MERCHADESING-5.png","Roll screen":"roll-screen.jpg","Módulos publicitarios":"modulos.jpg","Desglose de planos":"arquitectura-1.png","SketchUp y modelado 3D":"arquitectura-2.png","Vectorización de planos":"arquitectura-3.png","Maquetas y apoyo académico":"apoyo-arquitectura.jpg","Diseño de interiores":"arquitectura-4.png","Remodelaciones":"arquitectura-2.png"};
 var N={todos:["Todos los servicios","Diseño, impresión y apoyo técnico para negocios, constructoras, inmobiliarias y estudiantes de arquitectura. Delivery gratis en Pucallpa."],publicidad:["Publicidad","Diseño, impresión y soluciones publicitarias para tu negocio."],arquitectura:["Arquitectura","Apoyo técnico y académico para estudiantes y proyectos de arquitectura."],sublimado:["Sublimado","Polos, ropa deportiva y productos personalizados."],modulos:["Módulos y Roll screen","Soluciones para eventos, ferias y activaciones de marca."],interiores:["Interiores y remodelaciones","Diseño de ambientes y propuestas de remodelación para viviendas y locales."]};
 var g=document.getElementById("grid"),q=document.getElementById("q"),cur="todos";
 function draw(){var t=q.value.trim().toLowerCase(),n=0;g.innerHTML="";
