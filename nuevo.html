@@ -164,6 +164,14 @@ footer{background:var(--grad);color:#fff;text-align:center;padding:26px 20px;fon
 .fl #yp img{transform:scale(1.06);}
 .fl a img{transform:scale(1.12);}
 #titulo{scroll-margin-top:70px}
+.card.ph{cursor:pointer}
+#sv{padding:0;max-width:min(560px,92vw);width:100%;overflow:hidden;border-radius:16px;position:relative;text-align:left}
+#sv img{width:100%;max-height:62vh;object-fit:contain;background:#111;display:block}
+#sv .sb{padding:18px 22px 22px}
+#sv h3{margin:0 0 6px;font-size:22px}
+#sv p{margin:0 0 16px;color:var(--muted)}
+#sv a.pill{display:inline-block;background:#25d366;border-color:#25d366;color:#fff;font-size:16px;padding:12px 30px}
+#svx{position:absolute;top:8px;right:10px;width:38px;height:38px;padding:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:26px;line-height:1;z-index:2}
 dialog{border:0;border-radius:14px;padding:26px;text-align:center;max-width:340px;background:var(--card);color:var(--text)}
 dialog::backdrop{background:rgba(0,0,0,.55)}
 dialog .qr{width:200px;height:200px;margin:12px auto;border:2px dashed var(--line);border-radius:10px;display:grid;place-items:center;color:var(--muted);font-size:13px;padding:14px}
@@ -237,6 +245,8 @@ dialog button{background:var(--btn);color:#fff;border:0;border-radius:30px;paddi
   </a>
 </div>
 
+<dialog id="sv"><button id="svx" aria-label="Cerrar">&times;</button><img id="svi" alt=""><div class="sb"><h3 id="svt"></h3><p id="svd"></p><a id="svb" class="pill" target="_blank" rel="noopener">Pedir servicio</a></div></dialog>
+
 <footer>© 2026 Agencia Creativa Alava · Pucallpa, Ucayali, Perú</footer>
 <dialog id="dlg" class="yp"><button id="cl" class="x" aria-label="Cerrar">&times;</button><div class="yh"><img src="logo.png" alt="Logo Alava"><h3>¡Paga con Yape!</h3><span>AGENCIA CREATIVA ALAVA</span></div><div class="yb"><p>Escanea el código QR desde tu aplicación Yape.</p><img id="qr" src="images/yape-qr.png" alt="Código QR de Yape"><button id="qb">AMPLIAR CÓDIGO QR</button><p class="sm">Escanea y realiza tu pago de forma rápida y segura.</p><b>ALAVA • CREATIVIDAD Y PUBLICIDAD</b></div></dialog>
 <script>
@@ -259,8 +269,8 @@ var IM={"Diseño gráfico":"DISEÑO GRAFICO-1.png","Logotipos e identidad":"DISE
 var N={todos:["Todos los servicios","Diseño, impresión y apoyo técnico para negocios, constructoras, inmobiliarias y estudiantes de arquitectura. Delivery gratis en Pucallpa."],publicidad:["Publicidad","Diseño, impresión y soluciones publicitarias para tu negocio."],arquitectura:["Arquitectura","Apoyo técnico y académico para estudiantes y proyectos de arquitectura."],sublimado:["Sublimado","Polos, ropa deportiva y productos personalizados."],modulos:["Módulos y Roll screen","Soluciones para eventos, ferias y activaciones de marca."],interiores:["Interiores y remodelaciones","Diseño de ambientes y propuestas de remodelación para viviendas y locales."]};
 var g=document.getElementById("grid"),q=document.getElementById("q"),cur="todos";
 function draw(){var t=q.value.trim().toLowerCase(),n=0;g.innerHTML="";
-S.forEach(function(s){if((cur=="todos"||s[2]==cur)&&(!t||(s[0]+" "+s[1]).toLowerCase().indexOf(t)>-1)){n++;
-g.insertAdjacentHTML("beforeend",'<article class="card '+(s[2]=="arquitectura"?"arq":"")+'"><div class="img">'+s[3]+(IM[s[0]]?'<img src="images/'+IM[s[0]]+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div><div class="b"><h3>'+s[0]+'</h3><p>'+s[1]+'</p><a href="https://wa.me/51994359578?text='+encodeURIComponent("Hola, quiero cotizar: "+s[0])+'">Cotizar</a></div></article>')}});
+S.forEach(function(s,i){if((cur=="todos"||s[2]==cur)&&(!t||(s[0]+" "+s[1]).toLowerCase().indexOf(t)>-1)){n++;
+g.insertAdjacentHTML("beforeend",'<article class="card '+(s[2]=="arquitectura"?"arq":"")+(IM[s[0]]?" ph":"")+'" data-i="'+i+'"><div class="img">'+s[3]+(IM[s[0]]?'<img src="images/'+IM[s[0]]+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div><div class="b"><h3>'+s[0]+'</h3><p>'+s[1]+'</p><a href="https://wa.me/51994359578?text='+encodeURIComponent("Hola, quiero cotizar: "+s[0])+'">Cotizar</a></div></article>')}});
 document.getElementById("none").style.display=n?"none":"block"}
 function set(f){cur=f;document.getElementById("titulo").textContent=N[f][0];document.getElementById("desc").textContent=N[f][1];
 document.querySelectorAll(".side button").forEach(function(b){b.classList.toggle("on",b.dataset.f==f)});draw()}
@@ -358,6 +368,20 @@ document.getElementById("qb").onclick=function(){
   var b=d.classList.toggle("big");
   this.textContent=b?"REDUCIR CÓDIGO QR":"AMPLIAR CÓDIGO QR";
 };
+var sv=document.getElementById("sv");
+g.onclick=function(e){
+  if(e.target.closest("a"))return;
+  var c=e.target.closest(".card.ph");if(!c)return;
+  var im=c.querySelector(".img img");if(!im)return;
+  var x=S[c.dataset.i];
+  document.getElementById("svi").src=im.src;
+  document.getElementById("svt").textContent=x[0];
+  document.getElementById("svd").textContent=x[1];
+  document.getElementById("svb").href="https://wa.me/51994359578?text="+encodeURIComponent("Hola, quiero pedir el servicio: "+x[0]);
+  sv.showModal();
+};
+document.getElementById("svx").onclick=function(){sv.close()};
+sv.onclick=function(e){if(e.target===sv)sv.close()};
 set("todos");
 </script>
 </body>
